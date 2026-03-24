@@ -163,6 +163,10 @@ func (ep *EmbeddedPostgres) downloadAndExtractBinary(cacheExists bool, cacheLoca
 		if err := decompressTarXz(defaultTarReader, cacheLocation, ep.config.binariesPath); err != nil {
 			return err
 		}
+
+		if err := checkAndFixELFPageAlignment(ep.config.binariesPath); err != nil {
+			return err
+		}
 	}
 	return nil
 }
